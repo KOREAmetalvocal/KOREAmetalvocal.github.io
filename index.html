@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="1400">
 <meta property="og:site_name" content="남요한 John Nam">
 <meta property="og:url" content="https://koreametalvocal.github.io/">
-<meta property="og:image:alt" content="네온 레드와 불루 조명 아래의 남요한 프로필">
+<meta property="og:image:alt" content="네온 레드와 블루 조명 아래의 남요한 프로필">
 <!--/SITE_ONLY-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='%23e8334d' text-anchor='middle'%3EJN%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -393,6 +393,43 @@ section{position:relative;z-index:2}
 .lb-next:hover{transform:translateY(-50%) translateX(2px)}
 body.lb-open{overflow:hidden}
 
+/* ---------- cover video modal ---------- */
+.vm{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:clamp(14px,3.5vw,48px)}
+.vm[hidden]{display:none}
+.vm-backdrop{position:absolute;inset:0;background:rgba(4,5,7,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.vm-panel{
+  position:relative;z-index:2;width:min(980px,100%);max-height:100%;display:flex;flex-direction:column;
+  border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(168deg,var(--panel-2),var(--panel) 46%,var(--bg-2));
+  box-shadow:0 60px 140px -50px #000,0 0 0 1px rgba(232,51,77,.08);
+}
+.vm-head{display:flex;align-items:center;gap:14px;padding:13px 15px 12px;border-bottom:1px solid var(--line)}
+.vm-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
+.vm-meta small{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted-2);font-weight:700}
+.vm-meta b{
+  font-size:14.5px;font-weight:700;color:#fff;letter-spacing:-.015em;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vm-close{
+  margin-left:auto;flex-shrink:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.03);border:1px solid var(--line-2);color:#fff;
+  transition:background .22s,border-color .22s,transform .22s var(--ease);
+}
+.vm-close:hover{background:rgba(232,51,77,.92);border-color:transparent;transform:rotate(90deg)}
+.vm-frame{position:relative;aspect-ratio:16/9;background:#000}
+.vm-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.vm-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;
+  padding:11px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted-2);
+}
+.vm-foot .vm-sub{letter-spacing:.02em}
+.vm-open{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#c9cfd8;
+  border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:1px;transition:color .2s,border-color .2s;
+}
+.vm-open:hover{color:#fff;border-color:var(--crimson)}
+body.vm-lock{overflow:hidden}
+
 /* ---------- career ---------- */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
 .tab{
@@ -744,6 +781,12 @@ html:not(.has-js) .tabs{pointer-events:none}
   .lb-prev{left:6px}
   .lb-next{right:6px}
   .lb-figure img{max-height:62vh;border-radius:10px}
+  .vm{padding:12px}
+  .vm-panel{border-radius:14px}
+  .vm-head{padding:11px 12px 10px}
+  .vm-meta b{font-size:13px}
+  .vm-close{width:34px;height:34px}
+  .vm-foot{padding:10px 12px;font-size:11.5px}
   .nav-inner{padding:13px 18px}
   .stats-grid{grid-template-columns:1fr 1fr}
   .stats-grid .stat:last-child:nth-child(odd){grid-column:1/-1;display:flex;align-items:center;gap:16px}
@@ -1410,14 +1453,14 @@ html:not(.has-js) .tabs{pointer-events:none}
 
         <a class="media-card reveal" href="https://www.instagram.com/music_nam/" target="_blank" rel="noopener">
           <div class="src"><span>Instagram</span><span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-          <h3>인스타그램 @music_nam</h3>
+          <h3>인스타그램</h3>
           <p>4만 팔로워 · 무대와 일상, 작업 기록.</p>
           <span class="host">instagram.com</span>
         </a>
 
         <a class="media-card reveal d1" href="https://www.threads.com/@music_nam" target="_blank" rel="noopener">
           <div class="src"><span>Threads</span><span class="go" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-          <h3>스레드 @music_nam · 메탈좌</h3>
+          <h3>스레드 · 메탈좌</h3>
           <p>팔로워 8.1K+ · &lsquo;메탈좌&rsquo;.</p>
           <span class="host">threads.com</span>
         </a>
@@ -1508,19 +1551,19 @@ html:not(.has-js) .tabs{pointer-events:none}
         <div class="yt-group">
           <div class="yt-group-head"><h4>Cover</h4><span>대표 보컬 커버 4곡</span></div>
           <div class="video-row video-row-covers">
-            <a class="video-link" href="https://www.youtube.com/watch?v=SQY9dnwC5RU" target="_blank" rel="noopener">
+            <a class="video-link" href="https://www.youtube.com/watch?v=SQY9dnwC5RU" target="_blank" rel="noopener" data-cover-id="SQY9dnwC5RU" data-cover-title="Veil of Maya &mdash; Mikasa" data-cover-sub="보컬 커버">
               <span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
               <span class="vt">Veil of Maya &mdash; Mikasa<small>보컬 커버</small></span>
             </a>
-            <a class="video-link" href="https://www.youtube.com/watch?v=xOokSAdPatc" target="_blank" rel="noopener">
+            <a class="video-link" href="https://www.youtube.com/watch?v=xOokSAdPatc" target="_blank" rel="noopener" data-cover-id="xOokSAdPatc" data-cover-title="라젠카 (Lazenca, Save Us)" data-cover-sub="하현우 &middot; 보컬 커버">
               <span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
               <span class="vt">라젠카 (Lazenca, Save Us)<small>하현우 &middot; 보컬 커버</small></span>
             </a>
-            <a class="video-link" href="https://www.youtube.com/watch?v=VmwTS44H7JY" target="_blank" rel="noopener">
+            <a class="video-link" href="https://www.youtube.com/watch?v=VmwTS44H7JY" target="_blank" rel="noopener" data-cover-id="VmwTS44H7JY" data-cover-title="Bring Me The Horizon &mdash; Sleepwalking" data-cover-sub="보컬 커버">
               <span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
               <span class="vt">Bring Me The Horizon &mdash; Sleepwalking<small>보컬 커버</small></span>
             </a>
-            <a class="video-link" href="https://www.youtube.com/watch?v=Bcvvd7Zk5SQ" target="_blank" rel="noopener">
+            <a class="video-link" href="https://www.youtube.com/watch?v=Bcvvd7Zk5SQ" target="_blank" rel="noopener" data-cover-id="Bcvvd7Zk5SQ" data-cover-title="Bon Jovi &mdash; It&rsquo;s My Life" data-cover-sub="보컬 커버">
               <span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
               <span class="vt">Bon Jovi &mdash; It&rsquo;s My Life<small>보컬 커버</small></span>
             </a>
@@ -1571,11 +1614,11 @@ html:not(.has-js) .tabs{pointer-events:none}
             <div class="socials" style="margin-top:14px">
               <a class="social" href="https://www.instagram.com/music_nam/" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-                인스타그램 @music_nam
+                인스타그램
               </a>
               <a class="social" href="https://www.threads.com/@music_nam" target="_blank" rel="noopener">
                 <span class="at" aria-hidden="true">@</span>
-                스레드 @music_nam
+                스레드
               </a>
               <a class="social" href="https://www.youtube.com/XENONBAND" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.2 9.3 5 2.7-5 2.7z" fill="currentColor" stroke="none"/></svg>
@@ -1628,6 +1671,31 @@ html:not(.has-js) .tabs{pointer-events:none}
     <img id="lbImg" alt="" decoding="async">
     <figcaption class="lb-cap"><b id="lbTitle"></b><span id="lbSub"></span><span class="lb-count" id="lbCount"></span></figcaption>
   </figure>
+</div>
+
+<!-- ================= COVER VIDEO MODAL ================= -->
+<div class="vm" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="vmTitle" hidden>
+  <div class="vm-backdrop" data-vm-close></div>
+  <div class="vm-panel">
+    <div class="vm-head">
+      <div class="vm-meta">
+        <small>Cover</small>
+        <b id="vmTitle"></b>
+      </div>
+      <button class="vm-close" id="vmClose" type="button" aria-label="닫기">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="vm-frame">
+      <iframe id="vmFrame" src="about:blank" title="유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="vm-foot">
+      <span class="vm-sub" id="vmSub"></span>
+      <a class="vm-open" id="vmOpen" href="https://www.youtube.com/" target="_blank" rel="noopener">유튜브에서 원본 열기
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1864,6 +1932,74 @@ html:not(.has-js) .tabs{pointer-events:none}
       var dy = e.changedTouches[0].clientY - tStartY;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
     }, { passive: true });
+  }
+
+  /* ---------- cover video modal ---------- */
+  var vm = document.getElementById('videoModal');
+  var coverLinks = Array.prototype.slice.call(document.querySelectorAll('[data-cover-id]'));
+  if (vm && coverLinks.length) {
+    var vmFrame = document.getElementById('vmFrame');
+    var vmTitle = document.getElementById('vmTitle');
+    var vmSub = document.getElementById('vmSub');
+    var vmOpen = document.getElementById('vmOpen');
+    var vmClose = document.getElementById('vmClose');
+    var vmLastFocus = null;
+    var EMBED = 'https://www.youtube.com/embed/';
+
+    function openVideo(link) {
+      var id = link.getAttribute('data-cover-id');
+      if (!id) return;
+      var title = link.getAttribute('data-cover-title') || '';
+      vmLastFocus = link;
+      vmTitle.textContent = title;
+      vmSub.textContent = link.getAttribute('data-cover-sub') || '';
+      vmOpen.href = link.getAttribute('href') || ('https://www.youtube.com/watch?v=' + id);
+      vmFrame.title = (title ? title + ' — ' : '') + '유튜브 영상';
+      vmFrame.src = EMBED + id + '?autoplay=1&rel=0';
+      vm.hidden = false;
+      document.body.classList.add('vm-lock');
+      vmClose.focus();
+    }
+
+    function closeVideo() {
+      if (vm.hidden) return;
+      vm.hidden = true;
+      document.body.classList.remove('vm-lock');
+      /* src를 비워 재생을 즉시 멈춘다 */
+      vmFrame.removeAttribute('src');
+      vmFrame.src = 'about:blank';
+      vmTitle.textContent = '';
+      vmSub.textContent = '';
+      if (vmLastFocus && vmLastFocus.focus) vmLastFocus.focus();
+    }
+
+    coverLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        /* 새 창·새 탭 열기(Ctrl/Cmd/Shift/휠 클릭)는 브라우저 기본 동작을 그대로 둔다 */
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openVideo(link);
+      });
+    });
+
+    vmClose.addEventListener('click', closeVideo);
+    vm.querySelectorAll('[data-vm-close]').forEach(function (el) {
+      el.addEventListener('click', closeVideo);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (vm.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeVideo(); }
+    });
+    vm.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = Array.prototype.slice.call(vm.querySelectorAll('button, a[href]'));
+      if (!f.length) return;
+      var first = f[0];
+      var last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
   }
 
   /* ---------- copy email ---------- */
