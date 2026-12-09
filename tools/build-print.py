@@ -136,18 +136,24 @@ for cat in ["stage", "teach", "direct"]:
             f"</div></div>"
         )
 
+TRACK_LINKS = {
+    "Components": "https://lostparts1.bandcamp.com/track/components",
+    "Shape": "https://lostparts1.bandcamp.com/track/shape",
+    "Moon": "https://open.spotify.com/track/5HNWkFCUE9Zgm05iEnZeU1",
+}
 tracks_html = "".join(
-    f'<div class="track"><img src="{E(t["img"])}" alt="">'
-    f'<div><div class="tag">{E(t["tag"])}</div><div class="tt">{E(t["title"])}</div><div class="tm">{E(t["meta"])}</div></div></div>'
+    f'<a class="track" href="{E(TRACK_LINKS.get(t["title"], "https://linktr.ee/Lostparts"))}"><img src="{E(t["img"])}" alt="">'
+    f'<div><div class="tag">{E(t["tag"])}</div><div class="tt">{E(t["title"])}</div><div class="tm">{E(t["meta"])}</div>'
+    f'<div class="tl">듣기 →</div></div></a>'
     for t in tracks
 )
 
 media_html = "".join(
-    f'<div class="link"><b>{E(m["title"])}</b><span>{E(m["desc"])}</span><em>{E(m["host"])}</em></div>' for m in media
+    f'<a class="link" href="{E(m["url"])}"><b>{E(m["title"])}</b><span>{E(m["desc"])}</span><em>{E(m["host"])} ↗</em></a>' for m in media
 )
 
 press_html = "".join(
-    f'<tr><td class="pd">{E(p["date"])}</td><td><b>{E(p["title"])}</b><br><span>{E(p["where"])}</span></td></tr>' for p in press
+    f'<tr><td class="pd">{E(p["date"])}</td><td><a href="{E(p["url"])}"><b>{E(p["title"])}</b></a><br><span>{E(p["where"])}</span></td></tr>' for p in press
 )
 
 page = f"""<!DOCTYPE html>
@@ -219,6 +225,14 @@ table.bands td:nth-child(2) {{ width: 30mm; }}
   .track .tt {{ font-size: 12pt; font-weight: 800; }}
   .track .tm {{ font-size: 8.6pt; color: #4a4f59; }}
   .note {{ margin-top: 10px; font-size: 8.8pt; color: #7a7f8a; }}
+  .note a {{ color: #b3122e; }}
+  a.link {{ display: block; color: inherit; }}
+  a.link em {{ color: #b3122e !important; }}
+  .link {{ text-decoration: none; }}
+  .tl {{ font-size: 8.4pt; color: #b3122e; margin-top: 3px; }}
+  table.press a b {{ color: #15171c; }}
+  .crow a {{ color: #15171c; }}
+  .foot a {{ color: #4a4f59; }}
   /* media */
   .links {{ display: flex; flex-wrap: wrap; gap: 4mm; }}
   .link {{ width: calc(50% - 2mm); border: 1px solid #e2e5ea; border-radius: 4px; padding: 7px 9px; page-break-inside: avoid; }}
@@ -251,7 +265,7 @@ table.bands td:nth-child(2) {{ width: 30mm; }}
     </div>
     <img class="pic" src="assets/hero.jpg" alt="">
   </div>
-  <div class="foot"><span>dygks2458@naver.com · 카카오톡 metalvocalist</span><span>koreametalvocal.github.io</span></div>
+  <div class="foot"><span><a href="mailto:dygks2458@naver.com">dygks2458@naver.com</a> · <a href="http://qr.kakao.com/talk/VdOYDuCI7XMpGbgchHMVMVo14fs-">카카오톡 metalvocalist</a></span><a href="https://koreametalvocal.github.io">koreametalvocal.github.io</a></div>
 </section>
 
 <section class="sec">
@@ -282,18 +296,18 @@ table.bands td:nth-child(2) {{ width: 30mm; }}
   <div class="sechead"><span class="num">04</span><h2>음악</h2></div>
   <p style="font-size:9.4pt;color:#4a4f59;margin-bottom:10px">밴드 Lost Parts의 곡과 참여한 곡입니다. 음원은 아래 링크에서 들으실 수 있습니다.</p>
   <div class="tracks">{tracks_html}</div>
-  <p class="note">Lost Parts — Components · Shape (Bandcamp / linktr.ee/Lostparts) · Kootriever — Moon (feat. 타루, 남요한, 2026.10.15)</p>
+  <p class="note">Lost Parts — <a href="https://lostparts1.bandcamp.com/track/components">Components</a> · <a href="https://lostparts1.bandcamp.com/track/shape">Shape</a> (Bandcamp · <a href="https://linktr.ee/Lostparts">linktr.ee/Lostparts</a>) · Kootriever — <a href="https://open.spotify.com/track/5HNWkFCUE9Zgm05iEnZeU1">Moon</a> (feat. 타루, 남요한, 2026.10.15)</p>
 </section>
 
 <section class="sec end">
   <div class="sechead"><span class="num">05</span><h2>섭외 · 문의</h2></div>
   <dl class="contact">
-    <div class="crow"><dt>이메일</dt><dd>dygks2458@naver.com</dd></div>
-    <div class="crow"><dt>카카오톡</dt><dd>metalvocalist (1:1 오픈채팅)</dd></div>
-    <div class="crow"><dt>인스타그램</dt><dd>@music_nam · 4만 팔로워</dd></div>
-    <div class="crow"><dt>스레드</dt><dd>@music_nam · ‘메탈좌’ 8.1K+</dd></div>
-    <div class="crow"><dt>유튜브</dt><dd>youtube.com/XENONBAND</dd></div>
-    <div class="crow"><dt>사이트</dt><dd>koreametalvocal.github.io</dd></div>
+    <div class="crow"><dt>이메일</dt><dd><a href="mailto:dygks2458@naver.com">dygks2458@naver.com</a></dd></div>
+    <div class="crow"><dt>카카오톡</dt><dd><a href="http://qr.kakao.com/talk/VdOYDuCI7XMpGbgchHMVMVo14fs-">metalvocalist (1:1 오픈채팅)</a></dd></div>
+    <div class="crow"><dt>인스타그램</dt><dd><a href="https://www.instagram.com/music_nam/">@music_nam</a> · 4만 팔로워</dd></div>
+    <div class="crow"><dt>스레드</dt><dd><a href="https://www.threads.com/@music_nam">@music_nam</a> · ‘메탈좌’ 8.1K+</dd></div>
+    <div class="crow"><dt>유튜브</dt><dd><a href="https://www.youtube.com/XENONBAND">youtube.com/XENONBAND</a></dd></div>
+    <div class="crow"><dt>사이트</dt><dd><a href="https://koreametalvocal.github.io">koreametalvocal.github.io</a></dd></div>
   </dl>
   <ul class="ask">
     <li>밴드·세션·코러스 공연 및 페스티벌 섭외</li>
