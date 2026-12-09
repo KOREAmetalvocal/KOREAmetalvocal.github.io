@@ -166,6 +166,7 @@ page = f"""<!DOCTYPE html>
   .sec {{ page-break-inside: auto; }}
   .sec + .sec {{ page-break-before: always; }}
   .sec.music {{ page-break-before: auto; break-inside: avoid; }}
+  .sec.end {{ page-break-before: auto; }}
   .sechead {{ display: flex; align-items: baseline; gap: 10px; border-bottom: 2px solid #15171c; padding-bottom: 6px; margin: 0 0 14px; }}
   .sechead .num {{ font-size: 9pt; letter-spacing: .18em; font-weight: 700; color: #b3122e; }}
   .sechead h2 {{ font-size: 17pt; letter-spacing: -.02em; font-weight: 800; }}
@@ -200,7 +201,7 @@ page = f"""<!DOCTYPE html>
   table.bands td {{ border-bottom: 1px solid #eceef2; padding: 5px 4px; vertical-align: top; }}
   table.bands {{ table-layout: fixed; }}
 table.bands td.era {{ width: 24mm; color: #7a7f8a; white-space: nowrap; }}
-table.bands td:nth-child(2) {{ width: 40mm; }}
+table.bands td:nth-child(2) {{ width: 30mm; }}
   table.bands .en {{ color: #7a7f8a; font-size: 8.4pt; }}
   /* career */
   h3.cat {{ font-size: 11pt; margin: 14px 0 6px; padding-left: 8px; border-left: 3px solid #b3122e; }}
@@ -229,7 +230,7 @@ table.bands td:nth-child(2) {{ width: 40mm; }}
   table.press td.pd {{ width: 26mm; color: #7a7f8a; white-space: nowrap; }}
   table.press span {{ color: #7a7f8a; font-size: 8pt; }}
   /* contact */
-  .contact {{ margin-top: 10px; }}
+  .contact {{ margin-top: 10px; columns: 1; }}
   .crow {{ display: flex; gap: 6mm; border-bottom: 1px solid #eef0f3; padding: 8px 0; }}
   .crow dt {{ width: 26mm; flex: none; color: #7a7f8a; font-size: 9pt; }}
   .crow dd {{ margin: 0; font-size: 10pt; }}
@@ -271,20 +272,20 @@ table.bands td:nth-child(2) {{ width: 40mm; }}
   {career_html}
 </section>
 
+<section class="sec">
+  <div class="sechead"><span class="num">03</span><h2>미디어 · 보도</h2></div>
+  <div class="links">{media_html}</div>
+  <table class="press">{press_html}</table>
+</section>
+
 <section class="sec music">
-  <div class="sechead"><span class="num">03</span><h2>음악</h2></div>
+  <div class="sechead"><span class="num">04</span><h2>음악</h2></div>
   <p style="font-size:9.4pt;color:#4a4f59;margin-bottom:10px">밴드 Lost Parts의 곡과 참여한 곡입니다. 음원은 아래 링크에서 들으실 수 있습니다.</p>
   <div class="tracks">{tracks_html}</div>
   <p class="note">Lost Parts — Components · Shape (Bandcamp / linktr.ee/Lostparts) · Kootriever — Moon (feat. 타루, 남요한, 2026.10.15)</p>
 </section>
 
-<section class="sec">
-  <div class="sechead"><span class="num">04</span><h2>미디어 · 보도</h2></div>
-  <div class="links">{media_html}</div>
-  <table class="press">{press_html}</table>
-</section>
-
-<section class="sec">
+<section class="sec end">
   <div class="sechead"><span class="num">05</span><h2>섭외 · 문의</h2></div>
   <dl class="contact">
     <div class="crow"><dt>이메일</dt><dd>dygks2458@naver.com</dd></div>
