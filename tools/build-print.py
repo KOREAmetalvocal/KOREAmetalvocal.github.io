@@ -73,7 +73,7 @@ for m in re.finditer(
     src,
     re.S,
 ):
-    tracks.append(dict(img=m.group(1), tag=strip(m.group(2)), title=strip(m.group(3)), meta=strip(m.group(4))))
+    tracks.append(dict(img=m.group(1), tag=strip(m.group(2)), title=strip(m.group(3)), meta=strip(re.sub(r"<br\s*/?>", " · ", m.group(4)))))
 
 # ---------- media cards ----------
 media = []
@@ -159,12 +159,13 @@ page = f"""<!DOCTYPE html>
   @page {{ size: A4; margin: 16mm 15mm 14mm; }}
   * {{ box-sizing: border-box; }}
   html, body {{ margin: 0; padding: 0; }}
-  body {{ font-family: 'Pretendard','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;
+  body {{ font-family: 'Pretendard','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif; word-break: keep-all; overflow-wrap: break-word;
          color: #15171c; background: #fff; font-size: 10.2pt; line-height: 1.62; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
   h1,h2,h3,p,ul {{ margin: 0; }}
   .accent {{ color: #b3122e; }}
   .sec {{ page-break-inside: auto; }}
   .sec + .sec {{ page-break-before: always; }}
+  .sec.music {{ page-break-before: auto; break-inside: avoid; }}
   .sechead {{ display: flex; align-items: baseline; gap: 10px; border-bottom: 2px solid #15171c; padding-bottom: 6px; margin: 0 0 14px; }}
   .sechead .num {{ font-size: 9pt; letter-spacing: .18em; font-weight: 700; color: #b3122e; }}
   .sechead h2 {{ font-size: 17pt; letter-spacing: -.02em; font-weight: 800; }}
@@ -177,7 +178,7 @@ page = f"""<!DOCTYPE html>
   .cover h1 {{ font-size: 46pt; line-height: 1.02; letter-spacing: -.03em; font-weight: 900; margin: 8px 0 0; }}
   .cover .en {{ font-family: Georgia,'Times New Roman',serif; font-style: italic; font-size: 25pt; color: #4a4f59; margin-top: 2px; }}
   .cover .lede {{ margin-top: 16px; font-size: 11pt; line-height: 1.7; color: #2b2f37; max-width: 96mm; }}
-  .cover .pic {{ width: 62mm; height: 78mm; object-fit: cover; border-radius: 4px; }}
+  .cover .pic {{ width: 72mm; height: 90mm; object-fit: cover; border-radius: 4px; }}
   .cover .foot {{ border-top: 1px solid #d7dae0; padding-top: 9px; display: flex; justify-content: space-between; font-size: 9pt; color: #4a4f59; }}
   /* profile */
   .prose p + p {{ margin-top: 7px; }}
@@ -197,7 +198,9 @@ page = f"""<!DOCTYPE html>
   h3.bh {{ font-size: 10.5pt; margin: 0 0 6px; }}
   table.bands {{ width: 100%; border-collapse: collapse; font-size: 9pt; }}
   table.bands td {{ border-bottom: 1px solid #eceef2; padding: 5px 4px; vertical-align: top; }}
-  table.bands td.era {{ width: 26mm; color: #7a7f8a; white-space: nowrap; }}
+  table.bands {{ table-layout: fixed; }}
+table.bands td.era {{ width: 24mm; color: #7a7f8a; white-space: nowrap; }}
+table.bands td:nth-child(2) {{ width: 40mm; }}
   table.bands .en {{ color: #7a7f8a; font-size: 8.4pt; }}
   /* career */
   h3.cat {{ font-size: 11pt; margin: 14px 0 6px; padding-left: 8px; border-left: 3px solid #b3122e; }}
@@ -268,7 +271,7 @@ page = f"""<!DOCTYPE html>
   {career_html}
 </section>
 
-<section class="sec">
+<section class="sec music">
   <div class="sechead"><span class="num">03</span><h2>음악</h2></div>
   <p style="font-size:9.4pt;color:#4a4f59;margin-bottom:10px">밴드 Lost Parts의 곡과 참여한 곡입니다. 음원은 아래 링크에서 들으실 수 있습니다.</p>
   <div class="tracks">{tracks_html}</div>
