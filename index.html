@@ -842,21 +842,29 @@ html:not(.has-js) .tabs{pointer-events:none}
   .portrait-wrap{width:60mm!important}
   .portrait-wrap img{width:100%!important;height:auto!important;border-radius:4px}
   .section{padding:8mm 0!important}
-  .section-head{margin-bottom:5mm!important}
+  .section-head{margin-bottom:5mm!important;break-after:avoid!important;page-break-after:avoid!important}
+  .track-grid,.stats-grid,.bands{break-inside:avoid!important;page-break-inside:avoid!important}
   .section-head h2{font-size:15pt!important}
   .section-head p{font-size:9.5pt!important}
   .career-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3mm!important}
   .card,.media-card,.stat,.lp-card,.hub-link,.band,.archive-row,.gallery-grid figure,.track-card,.fact,.press-item{break-inside:avoid}
-  .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3mm!important}
+  .stats-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2.5mm!important}
+  .stat{padding:5mm 4mm!important}
+  .stat .num{font-size:15pt!important}
   .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3mm!important}
   .track-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3mm!important}
-  .gallery-grid{columns:3!important;column-gap:3mm!important}
+  .gallery-grid{columns:initial!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3mm!important}
+  .gallery-grid figure{margin:0!important;border-radius:6px!important;overflow:hidden!important;break-inside:avoid}
+  .gallery-grid img{width:100%!important;height:auto!important;max-height:62mm!important;object-fit:cover!important}
   .prose{max-width:none!important}
   a{color:#ff6076!important;text-decoration:none}
   h1,h2,h3,.stat .num,.lp-head h3{color:#fff}
   .card,.media-card,.stat,.lp-card,.hub-link,.band{border-color:#262b33!important;background:#0d1015!important}
   .lp-head h3,.lp-link b,.hub-link b{color:#fff!important}
   .archive-row{border-color:#262b33!important}
+  footer{border-color:#262b33!important;padding:6mm 0 0!important;break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important}
+  main{padding-bottom:0!important}
+  .section:last-of-type{padding-bottom:2mm!important}
 }
 
 /* ---------- music section & player ---------- */
